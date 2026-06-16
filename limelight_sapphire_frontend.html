@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIJAS Collection E-Commerce Store</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Custom scrollbar for cart drawer */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 overflow-x-hidden">
+
+    <!-- 1. ANNOUNCEMENT BAR -->
+    <div class="bg-black text-white text-xs tracking-widest text-center py-2 px-4 uppercase font-medium">
+        Free Shipping Across Pakistan on Orders Above PKR 3,000/-
+    </div>
+
+    <!-- 2. NAVBAR -->
+    <nav class="sticky top-0 z-40 bg-white border-b border-gray-100 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-black focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+
+                <!-- Left Links (Desktop) -->
+                <div class="hidden md:flex space-x-8 text-sm font-medium tracking-wider uppercase">
+                    <a href="#" class="text-black hover:text-gray-500 border-b-2 border-transparent hover:border-black pb-1 transition">Unstitched</a>
+                    <a href="#" class="text-black hover:text-gray-500 border-b-2 border-transparent hover:border-black pb-1 transition">Ready To Wear</a>
+                    <a href="#" class="text-black hover:text-gray-500 border-b-2 border-transparent hover:border-black pb-1 transition">Man</a>
+                    <a href="#" class="text-rose-600 hover:text-rose-700 font-semibold border-b-2 border-transparent pb-1 tracking-widest">SALE</a>
+                </div>
+
+                <!-- Center Logo -->
+                <div class="flex-shrink-0 text-center">
+                    <a href="#" class="serif-font text-2xl sm:text-3xl font-bold tracking-widest uppercase">DIJAS COLLECTION</a>
+                </div>
+
+                <!-- Right Icons & Search -->
+                <div class="flex items-center space-x-4 sm:space-x-6">
+                    <!-- Search Bar (Desktop) -->
+                    <div class="hidden lg:relative lg:block">
+                        <input type="text" placeholder="Search product..." class="bg-gray-100 text-xs rounded-full pl-4 pr-10 py-2 w-48 focus:outline-none focus:ring-1 focus:ring-black transition-all">
+                        <i class="fa-solid fa-magnifying-glass absolute right-3 top-2.5 text-gray-400 text-xs"></i>
+                    </div>
+                    
+                    <!-- Icons -->
+                    <a href="#" class="text-gray-700 hover:text-black transition hidden sm:block"><i class="fa-regular fa-user text-xl"></i></a>
+                    <a href="#" class="text-gray-700 hover:text-black transition hidden sm:block"><i class="fa-regular fa-heart text-xl"></i></a>
+                    
+                    <!-- Cart Icon with Badge -->
+                    <button id="cart-btn" class="text-gray-700 hover:text-black transition relative focus:outline-none">
+                        <i class="fa-solid fa-bag-shopping text-xl"></i>
+                        <span class="absolute -top-2 -right-2 bg-black text-white rounded-full text-[10px] w-4 h-4 flex items-center justify-center font-bold">2</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 pt-4 pb-6 space-y-3 shadow-lg">
+            <a href="#" class="block text-sm font-medium uppercase tracking-wider py-2 border-b border-gray-50">Unstitched</a>
+            <a href="#" class="block text-sm font-medium uppercase tracking-wider py-2 border-b border-gray-50">Ready To Wear</a>
+            <a href="#" class="block text-sm font-medium uppercase tracking-wider py-2 border-b border-gray-50">Man</a>
+            <a href="#" class="block text-sm font-semibold uppercase tracking-wider py-2 text-rose-600">SALE</a>
+            <div class="relative pt-2">
+                <input type="text" placeholder="Search product..." class="bg-gray-100 text-sm rounded-md px-4 py-2 w-full focus:outline-none">
+                <i class="fa-solid fa-magnifying-glass absolute right-3 top-5 text-gray-400"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 3. HERO HERO BANNER -->
+    <div class="relative w-full h-[60vh] sm:h-[80vh] bg-gray-200 overflow-hidden">
+        <!-- NOTE: Replace the src below with your own main banner image path -->
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1600&q=80" 
+             alt="New Arrivals Banner" 
+             class="w-full h-full object-cover object-center">
+        
+        <!-- Hero Text Overlay -->
+        <div class="absolute inset-0 bg-black/20 flex flex-col items-center justify-center text-center px-4">
+            <span class="text-white text-xs sm:text-sm uppercase tracking-widest font-medium mb-3">Summer Collection 2026</span>
+            <h1 class="serif-font text-4xl sm:text-6xl text-white font-light tracking-wide mb-6 uppercase">Festive Unstitched</h1>
+            <a href="#shop-now" class="bg-white text-black text-xs uppercase font-semibold tracking-widest px-8 py-3.5 hover:bg-black hover:text-white transition duration-300">
+                Shop Collection
+            </a>
+        </div>
+    </div>
+
+    <!-- 4. CATEGORIES SECTION -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="text-center mb-10">
+            <h2 class="serif-font text-2xl sm:text-3xl tracking-wide uppercase font-semibold">Shop By Category</h2>
+            <div class="h-[2px] w-16 bg-black mx-auto mt-3"></div>
+        </div>
+        
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <!-- Category 1 -->
+            <a href="#" class="group relative overflow-hidden block aspect-[3/4] bg-gray-100">
+                <!-- Replace with Category Image -->
+                <img src="sphire3.png" alt="Category" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                <div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition"></div>
+                <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm py-3 text-center shadow-md">
+                    <span class="text-xs uppercase font-semibold tracking-wider text-gray-900">Unstitched</span>
+                </div>
+            </a>
+            <!-- Category 2 -->
+            <a href="#" class="group relative overflow-hidden block aspect-[3/4] bg-gray-100">
+                <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=600&q=80" alt="Category" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                <div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition"></div>
+                <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm py-3 text-center shadow-md">
+                    <span class="text-xs uppercase font-semibold tracking-wider text-gray-900">Ready To Wear</span>
+                </div>
+            </a>
+            <!-- Category 3 -->
+            <a href="#" class="group relative overflow-hidden block aspect-[3/4] bg-gray-100">
+                <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80" alt="Category" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                <div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition"></div>
+                <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm py-3 text-center shadow-md">
+                    <span class="text-xs uppercase font-semibold tracking-wider text-gray-900">Menswear</span>
+                </div>
+            </a>
+            <!-- Category 4 -->
+            <a href="#" class="group relative overflow-hidden block aspect-[3/4] bg-gray-100">
+                <img src="sphire2.png" alt="Category" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                <div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition"></div>
+                <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm py-3 text-center shadow-md">
+                    <span class="text-xs uppercase font-semibold tracking-wider text-gray-900">Accessories</span>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- 5. FEATURED / NEW ARRIVALS GRID -->
+    <div id="shop-now" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 border-t border-gray-100">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-10">
+            <div>
+                <h2 class="serif-font text-2xl sm:text-3xl tracking-wide uppercase font-semibold">New Arrivals</h2>
+                <p class="text-xs text-gray-500 mt-1">Discover our latest premium releases</p>
+            </div>
+            <!-- Simple filter tab -->
+            <div class="flex space-x-4 mt-4 sm:mt-0 text-xs font-semibold uppercase tracking-wider overflow-x-auto pb-2">
+                <button class="text-black border-b border-black pb-1">All Items</button>
+                <button class="text-gray-400 hover:text-black pb-1 transition">Pre-Order</button>
+                <button class="text-gray-400 hover:text-black pb-1 transition">Luxury Lawn</button>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 sm:gap-x-6">
+            
+            <!-- Product Card 1 -->
+            <div class="group relative flex flex-col">
+                <div class="relative w-full aspect-[3/4] bg-gray-100 overflow-hidden mb-4">
+                    <!-- Badge -->
+                    <span class="absolute top-3 left-3 z-10 bg-rose-600 text-white text-[10px] font-bold uppercase tracking-widest px-2 py-1">New</span>
+                    <!-- Wishlist Link -->
+                    <button class="absolute top-3 right-3 z-10 bg-white/80 hover:bg-white text-gray-700 hover:text-red-500 p-2 rounded-full shadow-sm transition">
+                        <i class="fa-regular fa-heart text-sm"></i>
+                    </button>
+                    <!-- Product Image -->
+                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80" alt="Product" class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
+                    <!-- Quick Add To Cart Slide-up -->
+                    <div class="absolute inset-x-0 bottom-0 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300 p-3 bg-white/90 backdrop-blur-xs flex gap-2">
+                        <button class="w-full bg-black text-white text-[11px] font-semibold tracking-wider uppercase py-2.5 hover:bg-gray-800 transition">Quick Add</button>
+                    </div>
+                </div>
+                <div class="flex flex-col flex-1">
+                    <h3 class="text-xs text-gray-500 tracking-wider uppercase mb-1">Luxury Embroidered</h3>
+                    <a href="#" class="text-sm font-medium text-gray-900 hover:underline line-clamp-1 mb-2">3 Piece Floral Printed Lawn Suit</a>
+                    <div class="mt-auto">
+                        <span class="text-sm font-semibold text-gray-900">PKR 4,950</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 2 -->
+            <div class="group relative flex flex-col">
+                <div class="relative w-full aspect-[3/4] bg-gray-100 overflow-hidden mb-4">
+                    <span class="absolute top-3 left-3 z-10 bg-black text-white text-[10px] font-bold uppercase tracking-widest px-2 py-1">Best Seller</span>
+                    <button class="absolute top-3 right-3 z-10 bg-white/80 hover:bg-white text-gray-700 hover:text-red-500 p-2 rounded-full shadow-sm transition">
+                        <i class="fa-regular fa-heart text-sm"></i>
+                    </button>
+                    <img src="https://images.unsplash.com/photo-1618244972963-dbee1a7edc95?auto=format&fit=crop&w=600&q=80" alt="Product" class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-x-0 bottom-0 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300 p-3 bg-white/90 backdrop-blur-xs flex gap-2">
+                        <button class="w-full bg-black text-white text-[11px] font-semibold tracking-wider uppercase py-2.5 hover:bg-gray-800 transition">Quick Add</button>
+                    </div>
+                </div>
+                <div class="flex flex-col flex-1">
+                    <h3 class="text-xs text-gray-500 tracking-wider uppercase mb-1">Pret Wear</h3>
+                    <a href="#" class="text-sm font-medium text-gray-900 hover:underline line-clamp-1 mb-2">Solid Cotton Silk Kurta</a>
+                    <div class="mt-auto">
+                        <span class="text-sm font-semibold text-gray-900">PKR 3,250</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 3 -->
+            <div class="group relative flex flex-col">
+                <div class="relative w-full aspect-[3/4] bg-gray-100 overflow-hidden mb-4">
+                    <button class="absolute top-3 right-3 z-10 bg-white/80 hover:bg-white text-gray-700 hover:text-red-500 p-2 rounded-full shadow-sm transition">
+                        <i class="fa-regular fa-heart text-sm"></i>
+                    </button>
+                    <img src="https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=600&q=80" alt="Product" class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-x-0 bottom-0 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300 p-3 bg-white/90 backdrop-blur-xs flex gap-2">
+                        <button class="w-full bg-black text-white text-[11px] font-semibold tracking-wider uppercase py-2.5 hover:bg-gray-800 transition">Quick Add</button>
+                    </div>
+                </div>
+                <div class="flex flex-col flex-1">
+                    <h3 class="text-xs text-gray-500 tracking-wider uppercase mb-1">Unstitched Collection</h3>
+                    <a href="#" class="text-sm font-medium text-gray-900 hover:underline line-clamp-1 mb-2">2 Piece Jacquard Shirt & Dupatta</a>
+                    <div class="mt-auto">
+                        <span class="text-sm font-semibold text-gray-900">PKR 2,890</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 4 -->
+            <div class="group relative flex flex-col">
+                <div class="relative w-full aspect-[3/4] bg-gray-100 overflow-hidden mb-4">
+                    <span class="absolute top-3 left-3 z-10 bg-amber-600 text-white text-[10px] font-bold uppercase tracking-widest px-2 py-1">-20% OFF</span>
+                    <button class="absolute top-3 right-3 z-10 bg-white/80 hover:bg-white text-gray-700 hover:text-red-500 p-2 rounded-full shadow-sm transition">
+                        <i class="fa-regular fa-heart text-sm"></i>
+                    </button>
+                    <img src="https://images.unsplash.com/photo-1608748010899-18f300247112?auto=format&fit=crop&w=600&q=80" alt="Product" class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-x-0 bottom-0 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300 p-3 bg-white/90 backdrop-blur-xs flex gap-2">
+                        <button class="w-full bg-black text-white text-[11px] font-semibold tracking-wider uppercase py-2.5 hover:bg-gray-800 transition">Quick Add</button>
+                    </div>
+                </div>
+                <div class="flex flex-col flex-1">
+                    <h3 class="text-xs text-gray-500 tracking-wider uppercase mb-1">Luxury Chiffon</h3>
+                    <a href="#" class="text-sm font-medium text-gray-900 hover:underline line-clamp-1 mb-2">Embellished Festive Organza Suit</a>
+                    <div class="mt-auto flex items-center space-x-2">
+                        <span class="text-sm font-semibold text-gray-900">PKR 7,120</span>
+                        <span class="text-xs text-gray-400 line-through">PKR 8,900</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 6. SHOPPING CART DRAWER (SIDE OVERLAY) -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 invisible transition-all duration-300">
+        <!-- Backdrop Backdrop -->
+        <div id="cart-overlay" class="absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300"></div>
+        
+        <!-- Drawer Panel -->
+        <div id="cart-panel" class="absolute top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+            <!-- Header -->
+            <div class="p-6 border-b border-gray-100 flex items-center justify-between">
+                <h2 class="text-lg font-semibold tracking-wider uppercase">Shopping Bag (2)</h2>
+                <button id="close-cart-btn" class="text-gray-500 hover:text-black focus:outline-none p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Items Area (Scrollable) -->
+            <div class="p-6 flex-1 overflow-y-auto space-y-6">
+                <!-- Cart Item 1 -->
+                <div class="flex space-x-4 border-b border-gray-100 pb-4">
+                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=150&q=80" alt="Product" class="w-20 h-24 object-cover bg-gray-50">
+                    <div class="flex-1 flex flex-col">
+                        <h4 class="text-sm font-medium text-gray-900 line-clamp-1">3 Piece Floral Printed Lawn Suit</h4>
+                        <span class="text-xs text-gray-400 mt-0.5">Size: M</span>
+                        <div class="flex items-center justify-between mt-auto">
+                            <span class="text-sm font-semibold text-gray-900">PKR 4,950</span>
+                            <div class="flex items-center border border-gray-200 rounded">
+                                <button class="px-2 py-0.5 text-gray-500 hover:bg-gray-100 text-xs">-</button>
+                                <span class="px-3 py-0.5 text-xs text-gray-900">1</span>
+                                <button class="px-2 py-0.5 text-gray-500 hover:bg-gray-100 text-xs">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cart Item 2 -->
+                <div class="flex space-x-4 border-b border-gray-100 pb-4">
+                    <img src="https://images.unsplash.com/photo-1618244972963-dbee1a7edc95?auto=format&fit=crop&w=150&q=80" alt="Product" class="w-20 h-24 object-cover bg-gray-50">
+                    <div class="flex-1 flex flex-col">
+                        <h4 class="text-sm font-medium text-gray-900 line-clamp-1">Solid Cotton Silk Kurta</h4>
+                        <span class="text-xs text-gray-400 mt-0.5">Size: S</span>
+                        <div class="flex items-center justify-between mt-auto">
+                            <span class="text-sm font-semibold text-gray-900">PKR 3,250</span>
+                            <div class="flex items-center border border-gray-200 rounded">
+                                <button class="px-2 py-0.5 text-gray-500 hover:bg-gray-100 text-xs">-</button>
+                                <span class="px-3 py-0.5 text-xs text-gray-900">1</span>
+                                <button class="px-2 py-0.5 text-gray-500 hover:bg-gray-100 text-xs">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Checkout Footer Area -->
+            <div class="p-6 border-t border-gray-100 bg-gray-50">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-sm font-medium text-gray-600 uppercase tracking-wider">Subtotal</span>
+                    <span class="text-base font-bold text-gray-900">PKR 8,200</span>
+                </div>
+                <p class="text-[11px] text-gray-400 mb-4">Shipping and taxes calculated at checkout.</p>
+                <button class="w-full bg-black text-white py-3.5 text-xs uppercase tracking-widest font-semibold hover:bg-gray-800 transition duration-300">
+                    Proceed To Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. FOOTER SECTION -->
+    <footer class="bg-white border-t border-gray-200 pt-16 pb-8 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8 pb-12 border-b border-gray-100">
+            <!-- Brand Column -->
+            <div class="space-y-4">
+                <h3 class="serif-font text-xl font-bold tracking-widest uppercase">DIJAS COLLECTION</h3>
+                <p class="text-xs text-gray-500 leading-relaxed">Pakistan's leading luxury fashion brand delivering high-quality garments straight to your doorstep.</p>
+                <div class="flex space-x-4 text-gray-400">
+                    <a href="#" class="hover:text-black transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-black transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-black transition"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <!-- Links Column 1 -->
+            <div>
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-900 mb-4">Customer Care</h4>
+                <ul class="space-y-2 text-xs text-gray-500">
+                    <li><a href="#" class="hover:text-black transition">Contact Us</a></li>
+                    <li><a href="#" class="hover:text-black transition">Track Your Order</a></li>
+                    <li><a href="#" class="hover:text-black transition">FAQs & Help</a></li>
+                    <li><a href="#" class="hover:text-black transition">Shipping Policies</a></li>
+                </ul>
+            </div>
+            <!-- Links Column 2 -->
+            <div>
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-900 mb-4">Our Brand</h4>
+                <ul class="space-y-2 text-xs text-gray-500">
+                    <li><a href="#" class="hover:text-black transition">About Us</a></li>
+                    <li><a href="#" class="hover:text-black transition">Store Locator</a></li>
+                    <li><a href="#" class="hover:text-black transition">Careers</a></li>
+                    <li><a href="#" class="hover:text-black transition">Our Responsibility</a></li>
+                </ul>
+            </div>
+            <!-- Newsletter Column -->
+            <div>
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-900 mb-4">Newsletter</h4>
+                <p class="text-xs text-gray-500 mb-3">Subscribe to get updates on new arrivals, sale alerts & special promotions.</p>
+                <div class="flex">
+                    <input type="email" placeholder="Your email address" class="w-full bg-gray-50 border border-gray-200 text-xs px-4 py-2.5 focus:outline-none focus:border-black">
+                    <button class="bg-black text-white text-xs uppercase tracking-wider px-4 font-semibold hover:bg-gray-800 transition">Join</button>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-gray-400">
+            <p>&copy; 2026 DIJAS COLLECTION. All Rights Reserved.</p>
+            <div class="flex space-x-4 mt-4 sm:mt-0">
+                <a href="#" class="hover:underline">Privacy Policy</a>
+                <a href="#" class="hover:underline">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT LOGIC -->
+    <script>
+        // DOM Elements
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const cartBtn = document.getElementById('cart-btn');
+        const closeCartBtn = document.getElementById('close-cart-btn');
+        const cartDrawer = document.getElementById('cart-drawer');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const cartPanel = document.getElementById('cart-panel');
+
+        // Mobile Menu Toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Open Shopping Cart Drawer
+        cartBtn.addEventListener('click', () => {
+            cartDrawer.classList.remove('invisible');
+            setTimeout(() => {
+                cartOverlay.classList.remove('opacity-0');
+                cartOverlay.classList.add('opacity-100');
+                cartPanel.classList.remove('translate-x-full');
+            }, 10);
+        });
+
+        // Close Shopping Cart Drawer Function
+        function closeCart() {
+            cartOverlay.classList.remove('opacity-100');
+            cartOverlay.classList.add('opacity-0');
+            cartPanel.classList.add('translate-x-full');
+            setTimeout(() => {
+                cartDrawer.classList.add('invisible');
+            }, 300); // match duration-300
+        }
+
+        closeCartBtn.addEventListener('click', closeCart);
+        cartOverlay.addEventListener('click', closeCart);
+    </script>
+</body>
+</html>
